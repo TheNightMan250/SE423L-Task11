@@ -38,7 +38,7 @@ public final class Employee {
     }
 
     public BigDecimal calculateBonus() {
-        BigDecimal rate = monthlySalary.compareTo(THRESHOLD) < 0 ? LOW_RATE : HIGH_RATE;
+        BigDecimal rate = monthlySalary.compareTo(THRESHOLD) <= 0 ? LOW_RATE : HIGH_RATE;
         return monthlySalary.multiply(rate).setScale(2, RoundingMode.HALF_UP);
     }
 }
